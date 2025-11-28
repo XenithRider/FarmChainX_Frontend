@@ -1,0 +1,101 @@
+<div class="min-h-screen bg-slate-950 text-white">
+  <div class="max-w-7xl mx-auto px-6 py-12">
+    
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <h1 class="text-4xl md:text-5xl font-extrabold text-white">
+        My Products
+      </h1>
+      <p class="mt-2 text-base text-gray-400">
+        Your harvest, securely stored on the blockchain
+      </p>
+    </div>
+
+    <!-- Product Grid -->
+    <div *ngIf="products.length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div *ngFor="let p of products" 
+           class="bg-slate-900 border border-slate-700 rounded-lg shadow-md overflow-hidden hover:shadow-lg transition h-full flex flex-col">
+        
+        <!-- Image (fixed height, fits) -->
+        <div class="h-40">
+          <img [src]="getImageUrl(p.imagePath)" [alt]="p.cropName"
+               class="w-full h-full object-cover">
+        </div>
+
+        <!-- Card Body -->
+        <div class="p-4 flex-grow flex flex-col justify-between">
+          
+          <!-- Top Info -->
+          <div class="space-y-4">
+            <!-- Crop Name + Date -->
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-semibold text-white truncate">{{ p.cropName | titlecase }}</h3>
+              <p class="text-xs text-gray-400">Harvested {{ formatDate(p.harvestDate) }}</p>
+            </div>
+
+            <!-- Quality Badge -->
+            <div>
+              <div class="flex items-center justify-between bg-slate-800 border border-slate-700 rounded px-3 py-1.5">
+                <span class="text-xs text-gray-400">Quality</span>
+                <span class="text-sm font-semibold text-emerald-400">{{ p.qualityGrade || 'A+' }}</span>
+              </div>
+              <p class="text-xs text-gray-500 text-right mt-1">Confidence: {{ p.confidenceScore | number:'1.0-0' }}%</p>
+            </div>
+
+            <!-- Farmer Info -->
+            <div class="space-y-1 text-sm text-gray-400">
+              <div>
+                <span class="font-medium text-white">Registered By</span>
+                <span class="ml-1">{{ p.farmer?.name || 'You' }}</span>
+              </div>
+              <div>
+                <span class="font-medium text-white">ID</span>
+                <span class="ml-1">#{{ p.id }}</span>
+              </div>
+              <div>
+                <span class="font-medium text-white">UUID</span>
+                <span class="ml-1">{{ p.publicUuid?.substring(0, 8) }}...</span>
+              </div>
+            </div>
+
+            <!-- QR Status -->
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] uppercase tracking-wide text-gray-400">QR Code Status</span>
+              <span *ngIf="p.qrCodePath" class="text-green-400 font-semibold text-sm">Ready</span>
+              <span *ngIf="!p.qrCodePath" class="text-orange-400 font-semibold text-sm">Generate First</span>
+            </div>
+          </div>
+
+          <!-- Bottom Actions + QR Preview -->
+          <div class="mt-4 space-y-3">
+            <!-- Action Buttons -->
+            <div class="flex gap-3">
+              <button *ngIf="!p.qrCodePath" (click)="generateQr(p.id)"
+                      class="flex-1 px-4 py-2 bg-emerald-600 hover:bg-emerald-500 
+                             text-white text-sm font-semibold rounded-md shadow-md transition">
+                Generate QR
+              </button>
+              
+              <button *ngIf="p.qrCodePath" (click)="downloadQr(p.id)"
+                      class="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-500 
+                             text-white text-sm font-semibold rounded-md shadow-md transition">
+                Download
+              </button>
+            </div>
+
+            <!-- QR Preview (fixed height for alignment) -->
+            <div class="h-24 flex items-center justify-center border border-slate-700 rounded-md bg-slate-800">
+              <ng-container *ngIf="p.qrCodePath; else placeholder">
+                <img [src]="getQrUrl(p.qrCodePath)" alt="QR" 
+                     class="w-16 h-16 object-contain rounded shadow">
+              </ng-container>
+              <ng-template #placeholder>
+                <p class="text-xs text-gray-500">No QR yet</p>
+              </ng-template>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
