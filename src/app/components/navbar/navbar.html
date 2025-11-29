@@ -1,12 +1,11 @@
-<nav class="sticky top-0 z-50 bg-slate-900 border-b border-white/10 shadow-md">
+<nav class="sticky top-0 z-50 w-full bg-slate-900 border-b border-slate-800 shadow">
   <div class="max-w-7xl mx-auto px-6 lg:px-10">
     <div class="flex justify-between items-center h-20">
 
       <!-- LEFT: Logo -->
       <div class="flex items-center">
         <a routerLink="/"
-           class="text-3xl md:text-4xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 via-lime-400 to-yellow-400 
-                  hover:from-emerald-300 hover:to-lime-300 transition-colors duration-300">
+           class="text-3xl md:text-4xl font-extrabold text-white hover:text-emerald-400 transition-colors">
           FarmChainX
         </a>
       </div>
@@ -17,12 +16,11 @@
         <!-- NOT LOGGED IN -->
         <ng-container *ngIf="!isLoggedIn">
           <a routerLink="/login"
-             class="text-gray-300 hover:text-white transition-colors duration-200 font-semibold">
+             class="text-gray-300 hover:text-white transition-colors font-semibold">
             Login
           </a>
           <a routerLink="/register"
-             class="px-6 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 
-                    text-white rounded-xl font-bold shadow-md hover:shadow-lg transform hover:scale-105 transition-all duration-300">
+             class="px-6 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-md font-bold shadow transition">
             Register Free
           </a>
         </ng-container>
@@ -30,14 +28,12 @@
         <!-- LOGGED IN -->
         <ng-container *ngIf="isLoggedIn">
 
-          <!-- QR Scanner Button -->
+          <!-- QR Scanner -->
           <a routerLink="/scanner"
              routerLinkActive="ring-2 ring-emerald-500/50"
-             class="group flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-600 
-                    hover:from-emerald-600 hover:to-teal-700 text-white rounded-xl font-semibold 
-                    shadow-md hover:shadow-lg transform hover:scale-105 transition-all duration-300">
-            <svg class="w-5 h-5 group-hover:animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
+             class="flex items-center gap-2 px-6 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-md font-semibold shadow transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M12 4v1m6 11h2m-6 5v1m-6-16H5a2 2 0 00-2 2v3m14-5h2a2 2 0 012 2v3m-9 9h.01" />
             </svg>
             Scan QR
@@ -46,34 +42,33 @@
           <!-- Farmer Links -->
           <ng-container *ngIf="isFarmer">
             <a routerLink="/upload" routerLinkActive="text-emerald-400 font-bold"
-               class="text-gray-300 hover:text-white transition-colors duration-200">Upload</a>
+               class="text-gray-300 hover:text-white transition-colors">Upload</a>
             <a routerLink="/products/my" routerLinkActive="text-emerald-400 font-bold"
-               class="text-gray-300 hover:text-white transition-colors duration-200">My Products</a>
+               class="text-gray-300 hover:text-white transition-colors">My Products</a>
           </ng-container>
 
-          <!-- ADMIN PANEL -->
+          <!-- Admin Panel -->
           <a routerLink="/admin" *ngIf="isAdmin"
-             class="group relative overflow-hidden px-7 py-2.5 bg-gradient-to-r from-purple-600 via-pink-600 to-indigo-600 
-                    hover:from-purple-700 hover:via-pink-700 hover:to-indigo-700 text-white rounded-xl font-bold text-base shadow-md hover:shadow-lg 
-                    transform hover:scale-105 transition-all duration-300">
-            <span class="relative z-10 flex items-center gap-2">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"/>
-              </svg>
-              Admin
-            </span>
-            <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
+             class="px-6 py-2 bg-gradient-to-r from-purple-600 via-pink-600 to-indigo-600 
+                    hover:from-purple-700 hover:via-pink-700 hover:to-indigo-700 text-white rounded-md font-bold shadow transition flex items-center gap-2">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"/>
+            </svg>
+            Admin
           </a>
 
           <!-- User Info + Logout -->
-          <div class="flex items-center gap-5 border-l border-white/20 pl-6">
+          <div class="flex items-center gap-5 border-l border-slate-700 pl-6">
             <div class="text-right">
               <p class="text-xs text-gray-400">Welcome back</p>
               <p class="font-bold text-emerald-400">{{ userName }}</p>
             </div>
             <button (click)="logout()"
-                    class="px-5 py-2 bg-red-500/20 hover:bg-red-500/40 border border-red-500/50 text-red-400 hover:text-white 
-                           rounded-xl font-semibold transition-all duration-300">
+                    class="px-6 py-2 bg-gradient-to-r from-red-600 to-rose-600 
+                           hover:from-red-700 hover:to-rose-700 text-white rounded-md font-bold shadow transition flex items-center gap-2">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h6a1 1 0 010 2H5v10h5a1 1 0 010 2H4a1 1 0 01-1-1V4zm10.293 5.293a1 1 0 011.414 0L18 12l-3.293 3.293a1 1 0 01-1.414-1.414L14.586 13H9a1 1 0 110-2h5.586l-1.293-1.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+              </svg>
               Logout
             </button>
           </div>
